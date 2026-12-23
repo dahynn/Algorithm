@@ -1,0 +1,9 @@
+-- 문제, 동물 이름 2번 이상 쓰인 이름, 횟수
+-- 1차 시도 실패, 실패 이유_이름이 없는 동물은 집계에서 제외를 하지 않음
+-- GROUP BY NAME은 이름이 NULL인 행도 한 그룹
+SELECT  NAME, COUNT(ANIMAL_ID) AS COUNT
+FROM ANIMAL_INS
+WHERE NAME IS NOT NULL
+GROUP BY NAME
+HAVING COUNT(ANIMAL_ID) >= 2
+ORDER BY NAME;
